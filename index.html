@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alicerce Engenharia de Segurança do Trabalho</title>
+<meta name="description" content="Consultoria em Segurança e Saúde do Trabalho em Cuiabá e Várzea Grande: PGR, LTCAT, LIP, PCMSO, avaliações quantitativas, eSocial, treinamentos e assistência técnica em perícias trabalhistas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: folha técnica de engenharia — papel quadriculado, carimbo de responsável técnico, faixa laranja e azul-marinho da marca como único acento */
+  --paper:#f4f5f2;
+  --ink:#0c2742;
+  --graphite:#3b4d63;
+  --line:#c9cfd3;
+  --signal:#ff6a13;
+  --panel:#0c2742;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px;
+  background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0;background:rgba(244,245,242,.86);z-index:-1}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.02;letter-spacing:.005em}
+.tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+
+/* faixa superior */
+.stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--signal) 0 14px,var(--ink) 14px 28px)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.04em;line-height:1}
+.brand span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)}
+nav.links{display:flex;gap:22px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent;padding-bottom:2px}
+nav.links a:hover{border-color:var(--signal)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:40px 0 48px}
+.hero h1{font-size:clamp(42px,5.4vw,70px);font-weight:700;text-transform:uppercase}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--signal) 58%);color:inherit;padding:0 .06em}
+.lede{font-size:19px;max-width:34em;color:var(--graphite);margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.primary{background:var(--signal);color:var(--ink)}
+.btn.ghost{background:transparent}
+.phone{margin-top:16px;font-family:var(--mono);font-size:14px;color:var(--graphite)}
+
+/* carimbo */
+.carimbo{border:2px solid var(--ink);background:#fff;font-size:15px}
+.carimbo .head{background:var(--ink);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.carimbo dl{margin:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.carimbo dl>div{padding:12px 14px;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-left:-1px}
+.carimbo div.full{grid-column:1/-1}
+.carimbo dt{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--graphite)}
+.carimbo dd{margin:2px 0 0;font-weight:600}
+.carimbo dd.big{font-family:var(--display);font-size:44px;line-height:1;font-weight:700}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+
+/* fotos */
+figure{margin:0}
+.photo{position:relative;border:2px solid var(--ink);background:var(--ink)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:7px 10px;max-width:90%}
+.hero .photo{animation:rise .6s ease-out both}
+.hero .photo img{height:auto}
+.hero .photo::after{content:"";position:absolute;top:-10px;right:-10px;width:72px;height:72px;border-top:8px solid var(--signal);border-right:8px solid var(--signal);pointer-events:none}
+.carimbo-wrap{padding-bottom:64px}
+.carimbo dl.row{grid-template-columns:repeat(4,1fr)}
+.carimbo dl.row .span2{grid-column:span 2}
+.wide-photo{aspect-ratio:16/8;margin-bottom:36px;border-color:var(--signal)}
+.wide-photo img{object-position:center 40%}
+.como{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.como .photo{aspect-ratio:4/5}
+.como .steps{grid-template-columns:1fr 1fr}
+.como .steps li{border-top:1px solid var(--line)}
+
+.treino{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:48px}
+.treino .photo{aspect-ratio:1/1}
+.treino h3{font-size:clamp(30px,3.6vw,44px);text-transform:uppercase;margin:8px 0 14px}
+.treino p{margin:0 0 14px;color:var(--graphite);max-width:34em}
+
+/* agentes */
+.agents{background:var(--panel);color:#e9edf0;padding:22px 0}
+.agents .wrap{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.agents .tag{color:var(--signal)}
+.agents ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.agents li{font-family:var(--mono);font-size:14px;border:1px solid #4b5b6b;padding:6px 12px}
+
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-head h2{font-size:clamp(34px,4.4vw,52px);text-transform:uppercase}
+.sec-head p{margin:0;max-width:30em;color:var(--graphite)}
+
+/* serviços */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;border-left:1px solid var(--ink);border-top:1px solid var(--ink)}
+.svc{background:#fff;padding:22px 22px 26px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;flex-direction:column;gap:10px;transition:background .15s}
+.svc:hover{background:#fff3eb}
+.svc .ref{align-self:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.05em;background:var(--ink);color:#fff;padding:3px 8px}
+.svc h3{font-size:26px;font-weight:600}
+.svc p{margin:0;font-size:15.5px;color:var(--graphite)}
+
+/* perícia */
+.pericia{background:var(--ink);color:#eef1f3}
+.pericia .sec-head{border-color:var(--signal)}
+.pericia .sec-head p{color:#b9c3cc}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two p{margin:0 0 16px;max-width:36em}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.checks li::before{content:"";width:18px;height:18px;margin-top:4px;background:var(--signal);clip-path:polygon(0 55%,15% 40%,40% 62%,85% 10%,100% 25%,40% 92%)}
+
+/* processo */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:20px 20px 24px;border-left:2px solid var(--ink)}
+.steps li::before{content:"ETAPA 0" counter(s);display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--graphite);margin-bottom:8px}
+.steps h3{font-size:24px;font-weight:600;margin-bottom:6px}
+.steps p{margin:0;font-size:15.5px;color:var(--graphite)}
+
+/* contato */
+.contact{border:2px solid var(--ink);background:#fff;display:grid;grid-template-columns:1.2fr 1fr}
+.contact .l{padding:36px}
+.contact .l h2{font-size:clamp(34px,4.4vw,52px);text-transform:uppercase;margin-bottom:12px}
+.contact .l p{color:var(--graphite);margin:0 0 24px;max-width:30em}
+.contact .r{background:var(--signal);padding:36px;display:grid;gap:18px;align-content:start}
+.contact .r dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.contact .r dd{margin:2px 0 0;font-weight:600;font-size:18px}
+.contact .r dl{margin:0;display:grid;gap:16px}
+
+footer{padding:36px 0 48px;font-size:14px;color:var(--graphite)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:18px}
+
+@media (max-width:900px){
+  .hero,.two,.contact,.como,.treino{grid-template-columns:1fr}
+  .carimbo dl.row{grid-template-columns:1fr 1fr}
+  .hero .photo{max-width:480px}
+  .wide-photo{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li{border-top:1px solid var(--line)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  header.top{gap:10px;padding:14px 0 10px}
+  nav.links{width:100%;gap:6px 18px}
+  nav.links a{font-size:14.5px;padding:4px 0}
+  .steps{grid-template-columns:1fr}
+  .carimbo dl,.carimbo dl.row,.como .steps{grid-template-columns:1fr}
+  .carimbo dl.row .span2{grid-column:auto}
+  .contact .l,.contact .r{padding:24px}
+}
+
+.brand img{display:block;height:70px;width:auto}
+@media (max-width:600px){.brand img{height:48px}}
+.tag-oneline{white-space:nowrap;font-size:12px;letter-spacing:.03em}
+@media (max-width:520px){.tag-oneline{white-space:normal}}
+.contact .r dt{color:var(--ink);opacity:.85}
+</style>
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"></head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Alicerce Engenharia, início"><img src="img/logo-alicerce.png" alt="Alicerce Engenharia" width="298" height="70"></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#pericia">Perícias</a>
+      <a href="#como">Como trabalhamos</a>
+      <a href="/blog/">Blog</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div>
+        <p class="tag tag-oneline">Segurança e Saúde do Trabalho · Cuiabá e Várzea Grande&nbsp;–&nbsp;MT</p>
+        <h1>Documentação de SST feita por quem conhece a <mark>perícia</mark> por dentro</h1>
+        <p class="lede">PGR, LTCAT, laudos de insalubridade e periculosidade, PCMSO e eSocial elaborados com visita técnica, medições reais e a experiência de mais de 340 perícias judiciais.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://wa.me/5565981396602?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <p class="phone">Telefone e WhatsApp: (65) 98139-6602</p>
+      </div>
+
+      <figure class="photo">
+        <img src="img/medicao-calor.jpg" alt="Engenheiro Afonso realizando avaliação de calor com termômetro de globo em área industrial" width="1000" height="1453">
+        <figcaption>Avaliação de calor · termômetro de globo</figcaption>
+      </figure>
+    </div>
+    <div class="carimbo-wrap">
+      <aside class="carimbo" aria-label="Responsável técnico">
+        <div class="head" style="border-top:0"><span>Responsável técnico</span><span>Folha 01/01</span></div>
+        <dl class="row">
+          <div class="span2"><dt>Engenheiro</dt><dd>Afonso Henrique de Campos Rodrigues</dd></div>
+          <div><dt>Registro profissional</dt><dd>CREA/MT 43157</dd></div>
+          <div><dt>Formação</dt><dd>Engenharia Civil · Engenharia de Segurança do Trabalho</dd></div>
+          <div><dt>Perícias realizadas</dt><dd class="big">340+</dd></div>
+          <div><dt>Atuação pericial</dt><dd>Justiça do Trabalho (TRT-23 e TRT-24) e Justiça Federal (TRF-1)</dd></div>
+          <div><dt>Área de atendimento</dt><dd>Cuiabá e Várzea Grande</dd></div>
+          <div><dt>Atendimento</dt><dd>Seg. a sex., 7h às 17h</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="agents">
+  <div class="wrap">
+    <span class="tag">Avaliações quantitativas</span>
+    <ul>
+      <li>Ruído</li><li>Calor</li><li>Frio</li><li>Vibração de corpo inteiro (VCI)</li><li>Vibração de mãos e braços (VMB)</li><li>E outros agentes</li>
+    </ul>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Serviços</h2>
+      <p>Tudo o que a sua empresa precisa para cumprir as Normas Regulamentadoras e manter o eSocial em dia, com um único engenheiro responsável.</p>
+    </div>
+    <div class="grid">
+      <article class="svc"><span class="ref">NR-01</span><h3>PGR – Programa de Gerenciamento de Riscos</h3><p>Identificação dos perigos, avaliação dos riscos ocupacionais e plano de ação, com visita técnica ao local de trabalho.</p></article>
+      <article class="svc"><span class="ref">Lei 8.213/91</span><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho, que caracteriza a exposição a agentes nocivos e serve de base para o PPP e o eSocial.</p></article>
+      <article class="svc"><span class="ref">NR-15 · NR-16</span><h3>Laudo de Insalubridade e Periculosidade</h3><p>Avaliação técnica para verificar se há direito aos adicionais, com medições quando forem necessárias.</p></article>
+      <article class="svc"><span class="ref">NR-07</span><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional, elaborado em parceria com médico do trabalho e integrado ao PGR da empresa.</p></article>
+      <article class="svc"><span class="ref">NHO Fundacentro</span><h3>Avaliações quantitativas</h3><p>Medição de ruído, calor, frio, VCI, VMB e outros agentes, com equipamentos calibrados e metodologia das NHOs.</p></article>
+      <article class="svc"><span class="ref">S-2210 · S-2220 · S-2240</span><h3>Apoio ao eSocial – SST</h3><p>Preparação das informações dos eventos de SST com base nos documentos da empresa.</p></article>
+      <article class="svc"><span class="ref">NRs aplicáveis</span><h3>Treinamentos de NRs</h3><p>Treinamentos obrigatórios e de integração, presenciais, conforme as NRs aplicáveis à atividade da empresa.</p></article>
+      <article class="svc"><span class="ref">NR-06</span><h3>Gestão de EPIs</h3><p>Seleção técnica dos EPIs, controle das fichas de entrega e orientação sobre CA e prazos de troca.</p></article>
+      <article class="svc"><span class="ref">Mensal</span><h3>Assessoria em Segurança do Trabalho</h3><p>Acompanhamento contínuo para manter a documentação atualizada e a empresa adequada às NRs.</p></article>
+    </div>
+    <div class="treino">
+      <figure class="photo">
+        <img src="img/treinamento.jpg" alt="Engenheiro Afonso ministrando treinamento sobre hierarquia de controle de riscos em galpão industrial" width="1000" height="1100" loading="lazy">
+        <figcaption>Treinamento no local de trabalho</figcaption>
+      </figure>
+      <div>
+        <p class="tag">Treinamentos de NRs</p>
+        <h3>Treinamento feito dentro da empresa</h3>
+        <p>Os treinamentos são presenciais e dados no próprio local de trabalho. Assim o conteúdo trata dos riscos que a equipe enfrenta todos os dias.</p>
+        <p>Com conteúdo prático, como a hierarquia de controle de riscos, a equipe entende o motivo de cada medida de proteção e o papel do EPI dentro delas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pericia" class="pericia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Assistência técnica em perícias</h2>
+      <p>Para empresas e trabalhadores com processos trabalhistas que discutem insalubridade, periculosidade ou condições de trabalho.</p>
+    </div>
+    <figure class="photo wide-photo">
+      <img src="img/visita-tecnica.jpg" alt="Engenheiro em visita técnica conversando com trabalhador em galpão de beneficiamento de pedras" width="1200" height="1234" loading="lazy">
+      <figcaption>Visita técnica no posto de trabalho</figcaption>
+    </figure>
+    <div class="two">
+      <div>
+        <p>Quem já fez mais de 340 perícias judiciais sabe o que o perito procura na diligência e quais falhas de documentação costumam pesar no laudo. Essa experiência entra em cada trabalho da Alicerce, seja um PGR para uma empresa pequena ou o acompanhamento de uma perícia.</p>
+        <p>Na assistência técnica, o engenheiro acompanha a sua parte em todas as etapas, com análise técnica fundamentada e sem conclusões jurídicas, que cabem ao Juízo.</p>
+      </div>
+      <ul class="checks">
+        <li><span>Visita técnica preparatória ao local de trabalho</span></li>
+        <li><span>Acompanhamento da diligência do perito judicial</span></li>
+        <li><span>Análise técnica do laudo pericial</span></li>
+        <li><span>Elaboração de parecer técnico após o laudo</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Como trabalhamos</h2>
+      <p>Um processo simples, do primeiro contato à documentação entregue.</p>
+    </div>
+    <div class="como">
+    <figure class="photo">
+      <img src="img/medicao-campo.jpg" alt="Engenheiro realizando avaliação ambiental com equipamento portátil" width="900" height="1127" loading="lazy">
+      <figcaption>Medição com equipamento próprio</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><h3>Conversa inicial</h3><p>Entendemos a atividade da empresa, o número de colaboradores e o que já existe de documentação.</p></li>
+      <li><h3>Visita técnica</h3><p>Levantamento no local de trabalho e, quando necessário, medição dos agentes com equipamentos próprios.</p></li>
+      <li><h3>Elaboração</h3><p>Documentos técnicos fundamentados nas NRs e nas metodologias de avaliação aplicáveis.</p></li>
+      <li><h3>Acompanhamento</h3><p>Orientação para implantar as medidas e manter a documentação e o eSocial atualizados.</p></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <div class="l">
+        <h2>Peça um orçamento</h2>
+        <p>Conte a atividade da sua empresa e quantos colaboradores ela tem. Respondemos com a proposta e o prazo.</p>
+        <div class="ctas">
+          <a class="btn primary" style="background:var(--ink);color:#fff" href="https://wa.me/5565981396602?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn ghost" href="https://www.instagram.com/alicerceengenharia.mt/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="r">
+        <dl>
+          <div><dt>Telefone e WhatsApp</dt><dd>(65) 98139-6602</dd></div>
+          <div><dt>Instagram</dt><dd>@alicerceengenharia.mt</dd></div><div><dt>E-mail</dt><dd><a href="mailto:alicerceengenhariaa@gmail.com" style="color:inherit">alicerceengenhariaa@gmail.com</a></dd></div>
+          <div><dt>Atendimento</dt><dd>Segunda a sexta, 7h às 17h</dd></div>
+          <div><dt>Área de atendimento</dt><dd>Cuiabá e Várzea Grande – MT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Alicerce Engenharia LTDA · CNPJ 51.689.059/0001-70 · Responsável técnico: Eng. Afonso Henrique de Campos Rodrigues, CREA/MT 43157</span>
+    <span>Cuiabá – MT</span>
+  </div>
+</footer>
+
+</body></html>

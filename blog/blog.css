@@ -1,0 +1,122 @@
+/* Blog — mesma identidade visual do site principal (folha técnica de engenharia) */
+:root{
+  --paper:#f4f5f2;
+  --ink:#0c2742;
+  --graphite:#3b4d63;
+  --line:#c9cfd3;
+  --signal:#ff6a13;
+  --panel:#0c2742;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px;background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0;background:rgba(244,245,242,.86);z-index:-1}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05;letter-spacing:.005em}
+.tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--signal) 0 14px,var(--ink) 14px 28px)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{max-width:100%;height:auto}
+nav.links{display:flex;gap:22px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent;padding-bottom:2px}
+nav.links a:hover,nav.links a[aria-current="page"]{border-color:var(--signal)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.primary{background:var(--signal);color:var(--ink)}
+.btn.ghost{background:transparent}
+
+/* cabeçalho da página do blog */
+.blog-hero{padding:36px 0 28px;border-bottom:2px solid var(--ink);margin-bottom:36px}
+.blog-hero h1{font-size:clamp(40px,5.4vw,66px);font-weight:700;text-transform:uppercase;margin:8px 0 12px}
+.blog-hero p{margin:0;max-width:40em;color:var(--graphite);font-size:18px}
+
+/* filtros por tema */
+.temas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.temas button{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:7px 12px;cursor:pointer}
+.temas button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* lista de artigos */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0;border-left:1px solid var(--ink);border-top:1px solid var(--ink);margin-bottom:64px}
+.post{background:#fff;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.post .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.post .cat{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--signal);color:var(--ink);padding:3px 8px;font-weight:500}
+.post h2{font-size:30px;text-transform:uppercase}
+.post h2 a{text-decoration:none}
+.post h2 a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px}
+.post p{margin:0;color:var(--graphite);font-size:16px}
+.post .mais{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--signal);align-self:flex-start}
+.post.breve{background:transparent}
+.post.breve .cat{background:transparent;border:1px dashed var(--graphite);color:var(--graphite)}
+.post.breve h2{color:var(--graphite)}
+
+/* artigo */
+.crumbs{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--graphite);margin:8px 0 0}
+.crumbs a{text-decoration:none;border-bottom:1px solid var(--line)}
+.artigo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;padding-bottom:64px}
+.artigo header h1{font-size:clamp(36px,4.8vw,58px);font-weight:700;text-transform:uppercase;margin:14px 0 16px}
+.artigo .resumo{font-size:19px;color:var(--graphite);margin:0 0 18px}
+.artigo .info{display:flex;gap:8px 20px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--graphite);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin-bottom:28px}
+.texto{background:#fff;border:1px solid var(--ink);padding:32px clamp(18px,4vw,44px)}
+.texto h2{font-size:32px;text-transform:uppercase;margin:36px 0 12px;padding-top:4px;border-top:2px solid var(--signal);display:inline-block}
+.texto h2:first-child{margin-top:0}
+.texto h3{font-size:24px;margin:24px 0 8px}
+.texto p{margin:0 0 16px}
+.texto ul,.texto ol{margin:0 0 16px;padding-left:22px}
+.texto li{margin-bottom:6px}
+.texto blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--signal);background:var(--paper);font-size:16px}
+.texto .nota{margin:22px 0;padding:14px 18px;border:1px dashed var(--ink);background:var(--paper);font-size:15.5px}
+.tabela{overflow-x:auto;margin:8px 0 20px}
+.texto table{border-collapse:collapse;width:100%;font-size:15px;min-width:300px}
+.texto th,.texto td{border:1px solid var(--ink);padding:7px 10px;text-align:left}
+.texto th{background:var(--ink);color:#fff;font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.texto td{font-family:var(--mono)}
+.texto caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--graphite);padding-top:6px}
+.refs{font-size:14.5px;color:var(--graphite)}
+.lateral{position:sticky;top:20px;display:flex;flex-direction:column;gap:18px}
+.box{border:2px solid var(--ink);background:#fff}
+.box .head{background:var(--ink);color:#fff;padding:10px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.box .corpo{padding:16px}
+.box .corpo p{margin:0 0 14px;font-size:15px;color:var(--graphite)}
+.box ol{margin:0;padding-left:20px;font-size:15px}
+.box ol a{text-decoration:none}
+.box ol a:hover{text-decoration:underline}
+.autor{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.autor b{font-family:var(--display);font-size:22px;line-height:1.1}
+.cta-final{margin-top:28px;background:var(--panel);color:#e9edf0;padding:28px clamp(18px,4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.cta-final h2{font-size:30px;text-transform:uppercase;color:#fff;border:0;margin:0}
+.cta-final p{margin:6px 0 0;max-width:34em}
+.cta-final .btn{border-color:var(--signal)}
+
+footer{padding:36px 0 48px;font-size:14px;color:var(--graphite)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:18px}
+
+@media (max-width:900px){
+  .artigo{grid-template-columns:1fr}
+  .lateral{position:static}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  body{font-size:16.5px}
+  nav.links{gap:14px}
+  .posts{grid-template-columns:1fr}
+}
+
+/* imagens dos artigos */
+.texto figure{margin:4px 0 24px}
+.texto figure img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border:1px solid var(--ink)}
+.texto figcaption{font-size:13px;color:var(--graphite);padding-top:6px}
+.texto .serie-nota{font-size:15px;color:var(--graphite)}
+.lateral .serie ol{padding-left:18px;margin:0}
+.lateral .serie li{margin-bottom:8px}
