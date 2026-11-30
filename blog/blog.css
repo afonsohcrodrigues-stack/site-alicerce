@@ -57,6 +57,7 @@ nav.links a:hover,nav.links a[aria-current="page"]{border-color:var(--signal)}
 .post h2 a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px}
 .post p{margin:0;color:var(--graphite);font-size:16px}
 .post .mais{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--signal);align-self:flex-start}
+.post[hidden]{display:none}
 .post.breve{background:transparent}
 .post.breve .cat{background:transparent;border:1px dashed var(--graphite);color:var(--graphite)}
 .post.breve h2{color:var(--graphite)}
